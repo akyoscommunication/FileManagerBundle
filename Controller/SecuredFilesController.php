@@ -28,8 +28,8 @@ class SecuredFilesController extends AbstractController
     #[Route(path: '/download-secured-file', name: 'download_secured_file', methods: ['GET'])]
     public function downloadSecuredFile(Request $request, UploadsService $uploadsService, FileRepository $fileRepository, PrivateSpaceRepository $privateSpaceRepository)
     {
-        $path = urldecode($request->get('path'));
-        $display = $request->get('display');
+        $path = urldecode($request->query->get('path'));
+        $display = $request->query->get('display');
         /* @var File|null $file */
         $file = $fileRepository->findOneBy(['file' => $path]);
         $absolutePath = $uploadsService->getFilePathFromValue($path);

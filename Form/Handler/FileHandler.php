@@ -36,10 +36,10 @@ class FileHandler extends AbstractController
     public function uploadFile(FormInterface $form, Request $request): bool
     {
         $fileRepository = $this->em->getRepository(File::class);
-        $privateSpaceId = $request->get('private_space');
+        $privateSpaceId = $request->query->get('private_space');
         $privateSpace = $this->privateSpaceRepository->find($privateSpaceId ?: 0);
-        $view = $request->get('view') ?: "public";
-        $relativePath = $request->get('path');
+        $view = $request->query->get('view') ?: "public";
+        $relativePath = $request->query->get('path');
         if ($relativePath !== '' && !str_starts_with($relativePath, '/')) {
             $relativePath = '/' . $relativePath;
         }
@@ -98,7 +98,7 @@ class FileHandler extends AbstractController
     {
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $view = $request->get('view') ?: "public";
+            $view = $request->query->get('view') ?: "public";
 
             $pathOrigin = $this->kernel->getProjectDir() . ($view !== "public" ? '' : '/public') . $pathOrigin;
             $newPath = explode('/', $pathOrigin);
@@ -127,10 +127,10 @@ class FileHandler extends AbstractController
     {
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $relativePath = $request->get('path');
-            $privateSpaceId = $request->get('private_space');
+            $relativePath = $request->query->get('path');
+            $privateSpaceId = $request->query->get('private_space');
             $privateSpace = $this->privateSpaceRepository->find($privateSpaceId ?: 0);
-            $view = $request->get('view') ?: "public";
+            $view = $request->query->get('view') ?: "public";
             $absoluteRootFilesPath = $this->uploadsService->getRootFilesPath($view, false, $privateSpace);
             $relativeRootFilesPath = $this->uploadsService->getRootFilesPath($view, true, $privateSpace);
 
@@ -281,7 +281,7 @@ class FileHandler extends AbstractController
      */
     public function removeFile($file, Request $request): bool
     {
-        $view = $request->get('view') ?: "public";
+        $view = $request->query->get('view') ?: "public";
         $fileToDelete = $request->request->get('_file');
 
         // if there is file in DB
