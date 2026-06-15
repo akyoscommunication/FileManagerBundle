@@ -39,7 +39,7 @@ class FileHandler extends AbstractController
         $privateSpaceId = $request->query->get('private_space');
         $privateSpace = $this->privateSpaceRepository->find($privateSpaceId ?: 0);
         $view = $request->query->get('view') ?: "public";
-        $relativePath = $request->query->get('path');
+        $relativePath = $request->query->get('path') ?? '';
         if ($relativePath !== '' && !str_starts_with($relativePath, '/')) {
             $relativePath = '/' . $relativePath;
         }
