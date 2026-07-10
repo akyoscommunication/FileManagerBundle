@@ -3,6 +3,7 @@
 namespace Akyos\FileManagerBundle\Controller;
 
 use Akyos\FileManagerBundle\Entity\File;
+use Akyos\FileManagerBundle\Http\RequestInput;
 use Akyos\FileManagerBundle\Entity\PrivateSpace;
 use Akyos\FileManagerBundle\Form\EditFileType;
 use Akyos\FileManagerBundle\Form\Handler\FileHandler;
@@ -39,10 +40,10 @@ class FileController extends AbstractController
     {
         $files = null;
         $directories = null;
-        $relativePath = $request->query->get('path');
-        $privateSpaceId = $request->query->get('private_space');
+        $relativePath = RequestInput::get($request, 'path');
+        $privateSpaceId = RequestInput::get($request, 'private_space');
         $privateSpace = $privateSpaceRepository->find($privateSpaceId ?: 0);
-        $view = $request->query->get('view') ?: "public";
+        $view = RequestInput::get($request, 'view') ?: "public";
         $rootFilesPath = $uploadsService->getRootFilesPath($view, false, $privateSpace);
         $relativeRootFilesPath = $uploadsService->getRootFilesPath($view, true, $privateSpace);
         if (!$rootFilesPath) {
@@ -92,9 +93,9 @@ class FileController extends AbstractController
     #[Route(path: '/edit', name: 'edit', methods: ['GET', 'POST'], options: ['expose' => true])]
     public function edit(Request $request, FileHandler $fileHandler, FileRepository $fileRepository, EntityManagerInterface $em): Response
     {
-        $privateSpaceId = $request->query->get('private_space');
-        $view = $request->query->get('view') ?: "public";
-        $path = $request->query->get('path');
+        $privateSpaceId = RequestInput::get($request, 'private_space');
+        $view = RequestInput::get($request, 'view') ?: "public";
+        $path = RequestInput::get($request, 'path');
         /* @var File|null $file */
         $file = $fileRepository->findOneBy(['file' => $path]);
         if (!$file) {
@@ -121,9 +122,9 @@ class FileController extends AbstractController
     #[Route(path: '/delete/file', name: 'delete', methods: ['DELETE', 'POST'])]
     public function delete(Request $request, FileRepository $fileRepository, FileHandler $fileHandler): Response
     {
-        $privateSpaceId = $request->query->get('private_space');
-        $view = $request->query->get('view') ?: "public";
-        $path = $request->query->get('path');
+        $privateSpaceId = RequestInput::get($request, 'private_space');
+        $view = RequestInput::get($request, 'view') ?: "public";
+        $path = RequestInput::get($request, 'path');
         $fileToDelete = $request->request->get('_file');
         /* @var File|null $file */
         $file = $fileRepository->findOneBy(['file' => $fileToDelete]);
@@ -145,15 +146,15 @@ class FileController extends AbstractController
     #[Route(path: '/delete', name: 'remove_folder')]
     public function removeFolder(Request $request, FileRepository $fileRepository, EntityManagerInterface $em, PrivateSpaceRepository $privateSpaceRepository, Filesystem $filesystem, KernelInterface $kernel): Response
     {
-        $privateSpaceId = $request->query->get('private_space');
+        $privateSpaceId = RequestInput::get($request, 'private_space');
         /** @var PrivateSpace $privateSpace */
         $privateSpace = $privateSpaceRepository->find($privateSpaceId ?: 0);
-        $view = $request->query->get('view') ?: "public";
-        $path = $request->query->get('path');
+        $view = RequestInput::get($request, 'view') ?: "public";
+        $path = RequestInput::get($request, 'path');
         if ($view === "private_space") {
-            $folderPath = $this->getParameter("private_spaces_dir") . '/' . $privateSpace->getSlug() . $request->query->get('folder');
+            $folderPath = $this->getParameter("private_spaces_dir") . '/' . $privateSpace->getSlug() . (RequestInput::get($request, 'folder') ?? '');
         } else {
-            $folderPath = $this->getParameter($view === "secured" ? 'secured_dir' : 'web_dir') . $request->query->get('folder');
+            $folderPath = $this->getParameter($view === "secured" ? 'secured_dir' : 'web_dir') . (RequestInput::get($request, 'folder') ?? '');
         }
         $absolutePath = $kernel->getProjectDir() . ($view === "public" ? '/public' : '') . $folderPath . '/';
         $filesystem->remove($absolutePath);
@@ -176,7 +177,7 @@ class FileController extends AbstractController
     #[Route(path: '/get-file-id', name: 'get_file_id', methods: ['GET'], options: ['expose' => true])]
     public function getFileIdByPath(Request $request, FileRepository $fileRepository, EntityManagerInterface $em): JsonResponse
     {
-        $path = $request->query->get('path');
+        $path = RequestInput::get($request, 'path');
         /* @var File|null $file */
         $file = $fileRepository->findOneBy(['file' => $path]);
         if (!$file) {

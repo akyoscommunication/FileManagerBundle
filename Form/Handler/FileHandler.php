@@ -3,6 +3,7 @@
 namespace Akyos\FileManagerBundle\Form\Handler;
 
 use Akyos\FileManagerBundle\Entity\File;
+use Akyos\FileManagerBundle\Http\RequestInput;
 use Akyos\FileManagerBundle\Repository\PrivateSpaceRepository;
 use Akyos\FileManagerBundle\Service\UploadsService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -36,10 +37,10 @@ class FileHandler extends AbstractController
     public function uploadFile(FormInterface $form, Request $request): bool
     {
         $fileRepository = $this->em->getRepository(File::class);
-        $privateSpaceId = $request->query->get('private_space');
+        $privateSpaceId = RequestInput::get($request, 'private_space');
         $privateSpace = $this->privateSpaceRepository->find($privateSpaceId ?: 0);
-        $view = $request->query->get('view') ?: "public";
-        $relativePath = $request->query->get('path') ?? '';
+        $view = RequestInput::get($request, 'view') ?: "public";
+        $relativePath = RequestInput::get($request, 'path', '');
         if ($relativePath !== '' && !str_starts_with($relativePath, '/')) {
             $relativePath = '/' . $relativePath;
         }
@@ -98,7 +99,7 @@ class FileHandler extends AbstractController
     {
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $view = $request->query->get('view') ?: "public";
+            $view = RequestInput::get($request, 'view') ?: "public";
 
             $pathOrigin = $this->kernel->getProjectDir() . ($view !== "public" ? '' : '/public') . $pathOrigin;
             $newPath = explode('/', $pathOrigin);
@@ -127,10 +128,10 @@ class FileHandler extends AbstractController
     {
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            $relativePath = $request->query->get('path');
-            $privateSpaceId = $request->query->get('private_space');
+            $relativePath = RequestInput::get($request, 'path');
+            $privateSpaceId = RequestInput::get($request, 'private_space');
             $privateSpace = $this->privateSpaceRepository->find($privateSpaceId ?: 0);
-            $view = $request->query->get('view') ?: "public";
+            $view = RequestInput::get($request, 'view') ?: "public";
             $absoluteRootFilesPath = $this->uploadsService->getRootFilesPath($view, false, $privateSpace);
             $relativeRootFilesPath = $this->uploadsService->getRootFilesPath($view, true, $privateSpace);
 
@@ -281,7 +282,7 @@ class FileHandler extends AbstractController
      */
     public function removeFile($file, Request $request): bool
     {
-        $view = $request->query->get('view') ?: "public";
+        $view = RequestInput::get($request, 'view') ?: "public";
         $fileToDelete = $request->request->get('_file');
 
         // if there is file in DB
