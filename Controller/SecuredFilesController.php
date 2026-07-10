@@ -3,7 +3,6 @@
 namespace Akyos\FileManagerBundle\Controller;
 
 use Akyos\FileManagerBundle\Entity\File;
-use Akyos\FileManagerBundle\Http\RequestInput;
 use Akyos\FileManagerBundle\Repository\FileRepository;
 use Akyos\FileManagerBundle\Repository\PrivateSpaceRepository;
 use Akyos\FileManagerBundle\Service\UploadsService;
@@ -29,8 +28,8 @@ class SecuredFilesController extends AbstractController
     #[Route(path: '/download-secured-file', name: 'download_secured_file', methods: ['GET'])]
     public function downloadSecuredFile(Request $request, UploadsService $uploadsService, FileRepository $fileRepository, PrivateSpaceRepository $privateSpaceRepository)
     {
-        $path = urldecode(RequestInput::get($request, 'path'));
-        $display = RequestInput::get($request, 'display');
+        $path = urldecode($request->query->get('path'));
+        $display = $request->query->get('display');
         /* @var File|null $file */
         $file = $fileRepository->findOneBy(['file' => $path]);
         $absolutePath = $uploadsService->getFilePathFromValue($path);
