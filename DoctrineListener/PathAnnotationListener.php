@@ -6,8 +6,6 @@ use Akyos\FileManagerBundle\Annotations\PathAnnotation;
 use Akyos\FileManagerBundle\Entity\File;
 use App\Entity\Media;
 use Doctrine\ORM\Event\LifecycleEventArgs;
-use Doctrine\Common\Annotations\AnnotationReader;
-use Doctrine\Common\Annotations\AnnotationRegistry;
 
 class PathAnnotationListener
 {
@@ -18,15 +16,11 @@ class PathAnnotationListener
 		// Using reflection so we can inspect properties and their annotations later
 		$reflectionObject = new \ReflectionObject($entity);
 
-		AnnotationRegistry::registerUniqueLoader('class_exists');
-
-		$reader = new AnnotationReader;
-
         // Iterate over properties to find those targeted by a @PathAnnotation
 		foreach ($reflectionObject->getProperties() as $entityTargetProperty) {
 
 			// This will be null if the property does not have an @PathAnnotation on it
-			$pathAnnotation = $reader->getPropertyAnnotation($entityTargetProperty, PathAnnotation::class);
+			$pathAnnotation = ($entityTargetProperty->getAttributes(PathAnnotation::class)[0] ?? null)?->newInstance();
 
 			if (null !== $pathAnnotation) {
 				$sourcePropertyName = $pathAnnotation->getField();
@@ -55,14 +49,12 @@ class PathAnnotationListener
 		// Using reflection so we can inspect properties and their annotations later
 		$reflectionObject = new \ReflectionObject($entity);
 
-		$reader = new AnnotationReader;
-
 		$class = $reflectionObject->getParentClass() ?: $reflectionObject;
         // Iterate over properties to find those targeted by a @PathAnnotation
 		foreach ($class->getProperties() as $entityTargetProperty) {
 
 			// This will be null if the property does not have an @PathAnnotation on it
-			$pathAnnotation = $reader->getPropertyAnnotation($entityTargetProperty, PathAnnotation::class);
+			$pathAnnotation = ($entityTargetProperty->getAttributes(PathAnnotation::class)[0] ?? null)?->newInstance();
 
             if (null !== $pathAnnotation) {
 

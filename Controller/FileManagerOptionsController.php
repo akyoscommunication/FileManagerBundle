@@ -8,22 +8,23 @@ use Akyos\FileManagerBundle\Repository\FileManagerOptionsRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * @Route("/admin/file_manager/options", name="file_manager_options")
  * @isGranted("options-du-gestionnaire-de-fichier")
  */
+#[Route(path: '/admin/file_manager/options', name: 'file_manager_options')]
 class FileManagerOptionsController extends AbstractController
 {
+	use \Akyos\CoreBundle\Controller\DoctrineHelperTrait;
+
 	/**
-	 * @Route("/", name="", methods={"GET", "POST"})
-	 * @param FileManagerOptionsRepository $fileManagerOptionsRepository
-	 * @param Request $request
-	 * @return Response
-	 */
-	public function index(FileManagerOptionsRepository $fileManagerOptionsRepository, Request $request): Response
+     * @param FileManagerOptionsRepository $fileManagerOptionsRepository
+     * @param Request $request
+     * @return Response
+     */
+    #[Route(path: '/', name: '', methods: ['GET', 'POST'])]
+    public function index(FileManagerOptionsRepository $fileManagerOptionsRepository, Request $request): Response
 	{
 		$fileManagerOptions = $fileManagerOptionsRepository->findAll();
 		if (!$fileManagerOptions) {

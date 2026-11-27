@@ -4,20 +4,18 @@ namespace Akyos\FileManagerBundle\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
-/**
- * @Route("/file-manager", name="file_manager_")
- */
+#[Route(path: '/file-manager', name: 'file_manager_')]
 class SecurityController extends AbstractController
 {
 	/**
-	 * @Route("/login", name="login")
-	 * @param AuthenticationUtils $authenticationUtils
-	 * @return Response
-	 */
-	public function login(AuthenticationUtils $authenticationUtils): Response
+     * @param AuthenticationUtils $authenticationUtils
+     * @return Response
+     */
+    #[Route(path: '/login', name: 'login')]
+    public function login(AuthenticationUtils $authenticationUtils): Response
 	{
 		// if ($this->getUser()) {
 		//     return $this->redirectToRoute('target_path');
@@ -31,10 +29,8 @@ class SecurityController extends AbstractController
 		return $this->render('@AkyosCore/security/login.html.twig', ['last_username' => $lastUsername, 'error' => $error]);
 	}
 
-	/**
-	 * @Route("/logout", name="logout")
-	 */
-	public function logout()
+	#[Route(path: '/logout', name: 'logout')]
+    public function logout()
 	{
 		throw new \Exception('This method can be blank - it will be intercepted by the logout key on your firewall');
 	}

@@ -5,6 +5,7 @@ namespace Akyos\FileManagerBundle\Command;
 use Akyos\FileManagerBundle\Entity\File;
 use Akyos\FileManagerBundle\Service\UploadsService;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -14,9 +15,9 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\HttpKernel\KernelInterface;
 
+#[AsCommand(name: 'file-manager:fix-path-file')]
 class FixPathFiles extends Command
 {
-	protected static $defaultName = 'file-manager:fix-path-file';
 	/** @var EntityManagerInterface */
 	private $em;
 	/** @var ParameterBagInterface $parameterBag */
@@ -28,7 +29,7 @@ class FixPathFiles extends Command
 	
 	public function __construct(EntityManagerInterface $em, ParameterBagInterface $parameterBag, KernelInterface $kernel, UploadsService $uploadsService)
 	{
-		parent::__construct($name);
+		parent::__construct();
 		$this->em = $em;
 		$this->parameterBag = $parameterBag;
 		$this->kernel = $kernel;

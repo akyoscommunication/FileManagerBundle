@@ -8,39 +8,27 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
-/**
- * @ORM\Entity(repositoryClass=FileManagerOptionsRepository::class)
- */
+#[ORM\Entity(repositoryClass: FileManagerOptionsRepository::class)]
 class FileManagerOptions
 {
 	use TimestampableEntity;
 	
-	/**
-	 * @ORM\Id
-	 * @ORM\GeneratedValue
-	 * @ORM\Column(type="integer")
-	 */
-	private $id;
+	#[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: 'integer')]
+    private $id;
 
-	/**
-	 * @ORM\OneToMany(targetEntity=PrivateSpace::class, mappedBy="fileManagerOptions", orphanRemoval=true, cascade={"persist"})
-	 */
-	private $privateSpaces;
+	#[ORM\OneToMany(targetEntity: PrivateSpace::class, mappedBy: 'fileManagerOptions', orphanRemoval: true, cascade: ['persist'])]
+    private $privateSpaces;
 
-	/**
-	 * @ORM\Column(type="string", length=255, nullable=true)
-	 */
-	private $publicTab;
+	#[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private $publicTab;
 
-	/**
-	 * @ORM\Column(type="string", length=255, nullable=true)
-	 */
-	private $privateSpacesTab;
+	#[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private $privateSpacesTab;
 
-	/**
-	 * @ORM\Column(type="string", length=255, nullable=true)
-	 */
-	private $securedTab;
+	#[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private $securedTab;
 
 	public function __construct()
 	{

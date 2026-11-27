@@ -20,7 +20,7 @@ services:
 
     Akyos\FileManagerBundle\Annotations\PathAnnotation:
         arguments:
-            $values: [ ]
+            $field: ''
 
     Akyos\FileManagerBundle\DoctrineListener\PathAnnotationListener:
         tags:

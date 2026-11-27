@@ -2,24 +2,18 @@
 
 namespace Akyos\FileManagerBundle\Annotations;
 
-use Doctrine\Common\Annotations\Annotation;
-
-/**
- * @Annotation
- * @Target("PROPERTY")
- */
+#[\Attribute(\Attribute::TARGET_PROPERTY)]
 class PathAnnotation
 {
 	private $field;
 
-	public function __construct(array $values)
+	public function __construct(string $field)
 	{
-		$this->field = $values['field'];
+		$this->field = $field;
 	}
 
 	public function getField()
 	{
 		return $this->field;
 	}
-
 }

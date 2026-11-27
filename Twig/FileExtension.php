@@ -23,7 +23,6 @@ class FileExtension extends AbstractExtension
 	private $uploadsService;
 	private $urlGenerator;
 	private $twig;
-	private $rootPath = __DIR__ . '/../../..';
 	
 	public function __construct(EntityManagerInterface $entityManager, FileRepository $fileRepository, ParameterBagInterface $parameterBag, Filesystem $filesystem, UploadsService $uploadsService, UrlGeneratorInterface $urlGenerator, Environment $twig)
 	{
@@ -145,10 +144,10 @@ class FileExtension extends AbstractExtension
 		
 		if (preg_match($pathPattern, $value)) {
 			if (strpos($value, $this->parameterBag->get('secured_dir')) !== false || strpos($value, $this->parameterBag->get('private_spaces_dir')) !== false) {
-				$pathToValue = $this->rootPath . $value;
+				$pathToValue = $this->parameterBag->get('kernel.project_dir') . $value;
 				$streamedValue = $this->urlGenerator->generate('file_download_secured_file', ['path' => $value, 'display' => true]);
 			} else {
-				$pathToValue = $this->rootPath . '/public' . $value;
+				$pathToValue = $this->parameterBag->get('kernel.project_dir') . '/public' . $value;
 			}
 		}
 		
@@ -159,10 +158,10 @@ class FileExtension extends AbstractExtension
 				return false;
 			}
 			if (strpos($file->getFile(), $this->parameterBag->get('secured_dir')) !== false || strpos($file->getFile(), $this->parameterBag->get('private_spaces_dir')) !== false) {
-				$pathToFile = $this->rootPath . $file->getFile();
+				$pathToFile = $this->parameterBag->get('kernel.project_dir') . $file->getFile();
 				$streamedFile = $this->urlGenerator->generate('file_download_secured_file', ['path' => $file->getFile(), 'display' => true]);
 			} else {
-				$pathToFile = $this->rootPath . '/public' . $file->getFile();
+				$pathToFile = $this->parameterBag->get('kernel.project_dir') . '/public' . $file->getFile();
 			}
 		}
 		

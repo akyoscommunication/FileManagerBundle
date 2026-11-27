@@ -23,24 +23,22 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\HttpKernel\KernelInterface;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
-/**
- * @Route("/file-manager", name="file_")
- */
+#[Route(path: '/file-manager', name: 'file_')]
 class FileController extends AbstractController
 {
 	/**
-	 * @Route("/", name="index", methods={"GET","POST"})
-	 * @param FileHandler $fileHandler
-	 * @param Request $request
-	 * @param UploadsService $uploadsService
-	 * @param Filesystem $filesystem
-	 * @param FileRepository $fileRepository
-	 * @param PrivateSpaceRepository $privateSpaceRepository
-	 * @return Response
-	 */
-	public function index(FileHandler $fileHandler, Request $request, UploadsService $uploadsService, Filesystem $filesystem, FileRepository $fileRepository, PrivateSpaceRepository $privateSpaceRepository): Response
+     * @param FileHandler $fileHandler
+     * @param Request $request
+     * @param UploadsService $uploadsService
+     * @param Filesystem $filesystem
+     * @param FileRepository $fileRepository
+     * @param PrivateSpaceRepository $privateSpaceRepository
+     * @return Response
+     */
+    #[Route(path: '/', name: 'index', methods: ['GET', 'POST'])]
+    public function index(FileHandler $fileHandler, Request $request, UploadsService $uploadsService, Filesystem $filesystem, FileRepository $fileRepository, PrivateSpaceRepository $privateSpaceRepository): Response
 	{
 		$files = null;
 		$directories = null;
@@ -127,10 +125,8 @@ class FileController extends AbstractController
 		]);
 	}
 	
-	/**
-	 * @Route("/show", name="show")
-	 */
-	public function show()
+	#[Route(path: '/show', name: 'show')]
+    public function show()
 	{
 		return $this->render('@AkyosFileManager/file/show.html.twig', [
 			'title' => 'Fichiers'
@@ -138,15 +134,15 @@ class FileController extends AbstractController
 	}
 	
 	/**
-	 * @Route("/edit", name="edit", methods={"GET","POST"}, options={"expose"=true})
-	 * @param Request $request
-	 * @param FileHandler $fileHandler
-	 *
-	 * @param FileRepository $fileRepository
-	 * @param EntityManagerInterface $em
-	 * @return Response
-	 */
-	public function edit(Request $request, FileHandler $fileHandler, FileRepository $fileRepository, EntityManagerInterface $em): Response
+     * @param Request $request
+     * @param FileHandler $fileHandler
+     *
+     * @param FileRepository $fileRepository
+     * @param EntityManagerInterface $em
+     * @return Response
+     */
+    #[Route(path: '/edit', name: 'edit', methods: ['GET', 'POST'], options: ['expose' => true])]
+    public function edit(Request $request, FileHandler $fileHandler, FileRepository $fileRepository, EntityManagerInterface $em): Response
 	{
 		$privateSpaceId = $request->get('private_space');
 		$view = $request->get('view') ? $request->get('view') : "public";
@@ -177,13 +173,13 @@ class FileController extends AbstractController
 	}
 	
 	/**
-	 * @Route("/delete/file", name="delete", methods={"DELETE"})
-	 * @param Request $request
-	 * @param FileRepository $fileRepository
-	 * @param FileHandler $fileHandler
-	 * @return Response
-	 */
-	public function delete(Request $request, FileRepository $fileRepository, FileHandler $fileHandler): Response
+     * @param Request $request
+     * @param FileRepository $fileRepository
+     * @param FileHandler $fileHandler
+     * @return Response
+     */
+    #[Route(path: '/delete/file', name: 'delete', methods: ['DELETE'])]
+    public function delete(Request $request, FileRepository $fileRepository, FileHandler $fileHandler): Response
 	{
 		$privateSpaceId = $request->get('private_space');
 		$view = $request->get('view') ? $request->get('view') : "public";
@@ -201,15 +197,15 @@ class FileController extends AbstractController
 	}
 	
 	/**
-	 * @Route("/delete", name="remove_folder")
-	 * @param Request $request
-	 * @param FileRepository $fileRepository
-	 * @param EntityManagerInterface $em
-	 * @param Filesystem $filesystem
-	 * @param KernelInterface $kernel
-	 * @return Response
-	 */
-	public function removeFolder(Request $request, FileRepository $fileRepository, EntityManagerInterface $em, PrivateSpaceRepository $privateSpaceRepository, Filesystem $filesystem, KernelInterface $kernel): Response
+     * @param Request $request
+     * @param FileRepository $fileRepository
+     * @param EntityManagerInterface $em
+     * @param Filesystem $filesystem
+     * @param KernelInterface $kernel
+     * @return Response
+     */
+    #[Route(path: '/delete', name: 'remove_folder')]
+    public function removeFolder(Request $request, FileRepository $fileRepository, EntityManagerInterface $em, PrivateSpaceRepository $privateSpaceRepository, Filesystem $filesystem, KernelInterface $kernel): Response
 	{
 		$privateSpaceId = $request->get('private_space');
 		$privateSpace = $privateSpaceRepository->find($privateSpaceId ? $privateSpaceId : 0);
@@ -235,13 +231,13 @@ class FileController extends AbstractController
 	}
 	
 	/**
-	 * @Route("/get-file-id", name="get_file_id", methods={"GET"}, options={"expose"=true})
-	 * @param Request $request
-	 * @param FileRepository $fileRepository
-	 * @param EntityManagerInterface $em
-	 * @return JsonResponse
-	 */
-	public function getFileIdByPath(Request $request, FileRepository $fileRepository, EntityManagerInterface $em): JsonResponse
+     * @param Request $request
+     * @param FileRepository $fileRepository
+     * @param EntityManagerInterface $em
+     * @return JsonResponse
+     */
+    #[Route(path: '/get-file-id', name: 'get_file_id', methods: ['GET'], options: ['expose' => true])]
+    public function getFileIdByPath(Request $request, FileRepository $fileRepository, EntityManagerInterface $em): JsonResponse
 	{
 		$path = $request->get('path');
 		/* @var File|null $file */
@@ -263,11 +259,11 @@ class FileController extends AbstractController
 	}
 	
 	/**
-	 * @Route("/render-file/{id}", name="render_file", methods={"GET"}, options={"expose"=true})
-	 * @param File $file
-	 * @return Response
-	 */
-	public function renderFile(File $file): Response
+     * @param File $file
+     * @return Response
+     */
+    #[Route(path: '/render-file/{id}', name: 'render_file', methods: ['GET'], options: ['expose' => true])]
+    public function renderFile(File $file): Response
 	{
 		return $this->render('@AkyosFileManager/form/render_file.html.twig', [
 			'file' => $file,

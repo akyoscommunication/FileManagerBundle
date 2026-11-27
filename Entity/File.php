@@ -6,52 +6,36 @@ use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
-/**
- * @ORM\Entity(repositoryClass="Akyos\FileManagerBundle\Repository\FileRepository")
- */
+#[ORM\Entity(repositoryClass: \Akyos\FileManagerBundle\Repository\FileRepository::class)]
 class File
 {
 	use TimestampableEntity;
 
 	const ENTITY_SLUG = "files";
 
-	/**
-	 * @ORM\Id()
-	 * @ORM\GeneratedValue()
-	 * @ORM\Column(type="integer")
-	 */
-	private $id;
+	#[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: 'integer')]
+    private $id;
 
-	/**
-	 * @ORM\Column(type="string", length=255)
-	 */
-	private $name;
+	#[ORM\Column(type: 'string', length: 255)]
+    private $name;
 
-	/**
-	 * @Gedmo\Slug(fields={"name"})
-	 * @ORM\Column(type="string", length=255)
-	 */
-	private $slug;
+	#[Gedmo\Slug(fields: ['name'])]
+    #[ORM\Column(type: 'string', length: 255)]
+    private $slug;
 
-	/**
-	 * @ORM\Column(type="string", length=255, nullable=true)
-	 */
-	private $alt;
+	#[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private $alt;
 
-	/**
-	 * @ORM\Column(type="text", nullable=true)
-	 */
-	private $description;
+	#[ORM\Column(type: 'text', nullable: true)]
+    private $description;
 
-	/**
-	 * @ORM\Column(type="string", length=999)
-	 */
-	private $file;
+	#[ORM\Column(type: 'string', length: 999)]
+    private $file;
 
-	/**
-	 * @ORM\Column(type="simple_array", nullable=true)
-	 */
-	private $visibility = [];
+	#[ORM\Column(type: 'simple_array', nullable: true)]
+    private $visibility = [];
 
 	public function getId(): ?int
 	{
@@ -118,7 +102,7 @@ class File
 		return $this;
 	}
 
-	public function __toString()
+	public function __toString(): string
 	{
 		return $this->name;
 	}

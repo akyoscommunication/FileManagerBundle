@@ -10,8 +10,8 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
-use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
-use Symfony\Component\Security\Core\Security;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Bundle\SecurityBundle\Security;
 
 class UploadsService
 {
@@ -23,13 +23,12 @@ class UploadsService
 	private $fileRepository;
 	private $privateSpaceRepository;
 	private $authorizationChecker;
-	private $rootPath = __DIR__ . '/../../..';
 
 	public function __construct(
 		KernelInterface $kernel,
 		ParameterBagInterface $parameterBag,
 		Security $security,
-		UserPasswordEncoderInterface $encoder,
+		UserPasswordHasherInterface $encoder,
 		Filesystem $filesystem,
 		FileRepository $fileRepository,
 		PrivateSpaceRepository $privateSpaceRepository,
@@ -124,7 +123,7 @@ class UploadsService
 	// ABSOLUTE FILE PATH (IN /SECURED_FILES OR /PUBLIC_SPACES OR /PUBLIC)
 	public function getFilePath(File $file)
 	{
-		return $this->rootPath . (strpos($file->getFile(), 'secured_files') || strpos($file->getFile(), 'private_spaces_files') ? '' : '/public') . $file->getFile();
+		return $this->parameterBag->get('kernel.project_dir') . (strpos($file->getFile(), 'secured_files') || strpos($file->getFile(), 'private_spaces_files') ? '' : '/public') . $file->getFile();
 	}
 
 
@@ -140,7 +139,7 @@ class UploadsService
 		$pathToFile = $value;
 
 		if (preg_match($pathPattern, $value)) {
-			$pathToFile = $this->rootPath . (strpos($value, 'secured_files') || strpos($value, 'private_spaces_files') ? '' : '/public') . $value;
+			$pathToFile = $this->parameterBag->get('kernel.project_dir') . (strpos($value, 'secured_files') || strpos($value, 'private_spaces_files') ? '' : '/public') . $value;
 		}
 
 		if (preg_match($intPattern, $value)) {

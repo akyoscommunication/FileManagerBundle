@@ -7,41 +7,29 @@ use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 
-/**
- * @ORM\Entity(repositoryClass=PrivateSpaceRepository::class)
- */
+#[ORM\Entity(repositoryClass: PrivateSpaceRepository::class)]
 class PrivateSpace
 {
 	use TimestampableEntity;
 	
-	/**
-	 * @ORM\Id
-	 * @ORM\GeneratedValue
-	 * @ORM\Column(type="integer")
-	 */
-	private $id;
+	#[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: 'integer')]
+    private $id;
 
-	/**
-	 * @ORM\Column(type="string", length=255)
-	 */
-	private $name;
+	#[ORM\Column(type: 'string', length: 255)]
+    private $name;
 
-	/**
-	 * @ORM\Column(type="simple_array")
-	 */
-	private $roles = [];
+	#[ORM\Column(type: 'simple_array')]
+    private $roles = [];
 
-	/**
-	 * @ORM\ManyToOne(targetEntity=FileManagerOptions::class, inversedBy="privateSpaces")
-	 * @ORM\JoinColumn(nullable=false)
-	 */
-	private $fileManagerOptions;
+	#[ORM\ManyToOne(targetEntity: FileManagerOptions::class, inversedBy: 'privateSpaces')]
+    #[ORM\JoinColumn(nullable: false)]
+    private $fileManagerOptions;
 
-	/**
-	 * @Gedmo\Slug(fields={"name"}, updatable=false)
-	 * @ORM\Column(type="string", length=255)
-	 */
-	private $slug;
+	#[Gedmo\Slug(fields: ['name'], updatable: false)]
+    #[ORM\Column(type: 'string', length: 255)]
+    private $slug;
 
 	public function getId(): ?int
 	{
